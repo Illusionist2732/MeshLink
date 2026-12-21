@@ -2,12 +2,7 @@ from datetime import datetime
 
 from meshlink.message import Message
 
+from meshlink.server import MeshLinkServer
 
-msg = Message(
-    sender="Laptop",
-    destination="Server",
-    payload="ping",
-    timestamp=datetime.now()
-)
-
-print(msg)
+server = MeshLinkServer()
+server.start()
