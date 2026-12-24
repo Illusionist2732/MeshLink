@@ -2,7 +2,7 @@
 What is MeshLink, and why is it being made? 
 
 This is an Open-source, flexible project designed to use teh already growing Meshtastic network to transport critical information while remaining simple and secure, when Internet connectiviy is poor or unavailable. 
-While I could try and transport internet traffic over Meshtastic/ LoRA, this is designed to send only the most important information to help limit bandwith usage and keep speed high. 
+While I could try and transport internet traffic over LoRA, this is designed to send only the most important information to help limit bandwith usage and keep speed high. 
 
 # How does it work? 
 

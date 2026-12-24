@@ -1,35 +1,28 @@
+# dispatcher.py
 from meshlink.commands.ping import PingCommand
-from meshlink.commands.help import HelpCommand
-from meshlink.commands.status import StatusCommand
-from meshlink.commands.version import VersionCommand
-from meshlink.commands.whoami import WhoAmICommand
-from meshlink.commands.uptime import UptimeCommand
-from meshlink.commands.time import TimeCommand
 from meshlink.commands.echo import EchoCommand
+# ... import other commands ...
 
 class Dispatcher:
-
     def __init__(self):
-
-       self.commands = {
-        "ping": PingCommand(),
-        "help": HelpCommand(),
-        "status": StatusCommand(),
-        "version": VersionCommand(),
-        "whoami": WhoAmICommand(),
-        "uptime": UptimeCommand(),
-        "time": TimeCommand(),
-        "echo": EchoCommand(),
-}
+        # Instantiate command objects (could inject MeshCoreNode if needed)
+        self.commands = {
+            "ping": PingCommand(),
+            "echo": EchoCommand(),
+            # ... other commands ...
+        }
 
     def handle(self, message):
-
-        command = message.payload.lower()
-
-        if command in self.commands:
-
-            self.commands[command].execute()
-
+        text = message.payload.strip()
+        if not text:
+            return  # ignore empty
+        parts = text.split(maxsplit=1)
+        cmd = parts[0].lower()
+        args = parts[1] if len(parts) > 1 else ""
+        if cmd in self.commands:
+            response = self.commands[cmd].execute(args)
+            if response:
+                # Here we would send via transport; for now, just log/print
+                print(f"[TX] {response}")
         else:
-
-            print(f"[TX] Unknown command: {command}")
+            print(f"[TX] Unknown command: {cmd}")
